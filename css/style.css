@@ -1,7 +1,7 @@
 /********** Template CSS **********/
 :root {
-    --primary: #88B44E;
-    --secondary: #FB9F38;
+    --primary: #c19a6b;
+    --secondary: #c19a6b;
     --light: #F5F8F2;
     --dark: #252C30;
 }
@@ -110,7 +110,7 @@
 
 .navbar .navbar-nav .nav-link:hover,
 .navbar .navbar-nav .nav-link.active {
-    color: var(--primary);
+    color: #c19a6b;
 }
 
 .navbar .dropdown-toggle::after {
@@ -503,4 +503,7 @@
 
 .copyright a:hover {
     color: #FFFFFF !important;
+}
+.text-primary {
+    color: #c19a6b !important;
 }
