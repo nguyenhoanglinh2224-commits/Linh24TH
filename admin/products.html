@@ -500,7 +500,7 @@
                   for (var i = 0; i < productList.length; i++) {
                       var htmlProduct = '<tr class="align-middle">' +
                           '<td>' + (i + 1) + '</td>' +
-                          '<td>' + productList[i].name + '</td>' +
+                          '<td>' + productList[i].name + '<button><i class="text-danger nav-icon bi bi-trash"></i></button></td>' + 
                           '<td>' + productList[i].price + '</td>' +
                           '</tr>';
                       $("#productList tbody").append(htmlProduct);
