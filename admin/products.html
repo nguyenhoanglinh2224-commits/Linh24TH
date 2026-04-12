@@ -491,6 +491,9 @@
       <script>
           $(function () {
               var productList = [];
+              var retrievedObject = localStorage.getItem('products');
+              if (retrievedObject !=null)
+              productList = JSON.parse(retrievedObject);
               showProduct();
               function showProduct() {
                   $("#productList tbody").html("");
@@ -499,7 +502,7 @@
                           '<td>' + (i + 1) + '</td>' +
                           '<td>' + productList[i].name + '</td>' +
                           '<td>' + productList[i].price + '</td>' +
-                          '</tr > ';
+                          '</tr>';
                       $("#productList tbody").append(htmlProduct);
                   }
               }
@@ -512,7 +515,11 @@
                   $("#productInfo").modal('toggle');
                   showProduct();
                   localStorage.clear();
-                  localStorage.setItem("products", productList);
+                  localStorage.setItem("products", JSON.stringify(productList));
+                  $("#productId").val("");
+                  $("#productName").val("");
+                  $("#productPicture").val("");
+                  $("#productPrice").val("");
               })
           })
       </script>
