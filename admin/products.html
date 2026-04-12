@@ -403,7 +403,7 @@
                                   <!-- /.card-header -->
                                   
                                   <div class="card-body">
-                                      <button type="button" class="btn btn-primary mb-2" data-bs-toggle="modal" data-bs-target="#productInfo">
+                                      <button id="addProduct" type="button" class="btn btn-primary mb-2">
                                           Thêm Sản Phẩm
                                       </button>
                                       <table id="productList" class="table table-bordered">
@@ -490,17 +490,18 @@
       <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
       <script>
           $(function () {
+              var isNew = true;
               var productList = [];
               var retrievedObject = localStorage.getItem('products');
-              if (retrievedObject !=null)
-              productList = JSON.parse(retrievedObject);
+              if (retrievedObject != null)
+                  productList = JSON.parse(retrievedObject);
               showProduct();
               function showProduct() {
                   $("#productList tbody").html("");
                   for (var i = 0; i < productList.length; i++) {
                       var htmlProduct = '<tr class="align-middle">' +
                           '<td>' + (i + 1) + '</td>' +
-                          '<td>' + productList[i].name + '<button><i class="text-danger nav-icon bi bi-trash"></i></button></td>' + 
+                          '<td>' + productList[i].name + ' <button data-id="' + productList[i].id + '" class="deleteProduct"><i class="text-danger nav-icon bi bi-trash"></i></button> <button data-id="' + productList[i].id +'" class="editProduct"><i class="text-primary nav-icon bi bi-pencil-square"></i></button></td>' + 
                           '<td>' + productList[i].price + '</td>' +
                           '</tr>';
                       $("#productList tbody").append(htmlProduct);
@@ -511,7 +512,17 @@
                   var pName = $("#productName").val();
                   var pPicture = $("#productPicture").val();
                   var pPrice = $("#productPrice").val();
-                  productList.push({ id: pId, name: pName, picture: pPicture, price: pPrice });
+                  if (isNew)
+                      productList.push({ id: pId, name: pName, picture: pPicture, price: pPrice });
+                  else {
+                      for (var i = 0; i < productList.length; i++) {
+                          if (productList[i].id == pId) {
+                              productList[i].name = pName;
+                              productList[i].picture = pPicture;
+                              productList[i].price = pPrice;
+                          }
+                      }
+                  }
                   $("#productInfo").modal('toggle');
                   showProduct();
                   localStorage.clear();
@@ -520,6 +531,46 @@
                   $("#productName").val("");
                   $("#productPicture").val("");
                   $("#productPrice").val("");
+                  $("#productId").removeAttr('disabled');
+              })
+              $(".deleteProduct").click(function () {
+                  if (confirm("xác nhận xóa sản phẩm")) {
+                      var pId = $(this).data("id");
+                      for (var i = 0; i < productList.length; i++) {
+                          if (productList[i].id == pId) {
+                              productList.splice(i, 1);
+                              localStorage.clear();
+                              localStorage.setItem("products", JSON.stringify(productList));
+                              location.reload();
+                              return;
+                          }
+                      }
+                  }
+              })
+              $("#addProduct").click(function () {
+                  $("#productId").val("");
+                  $("#productName").val("");
+                  $("#productPicture").val("");
+                  $("#productPrice").val("");
+                  $("#productId").removeAttr('disabled');
+                  $("#productInfo").modal('toggle');
+              })
+              $(".editProduct").click(function () {
+                  var pId = $(this).data("id");
+                  var product = {};
+                  for (var i = 0; i < productList.length; i++) {
+                      if (productList[i].id == pId) {
+                          product = productList[i];
+                          break;
+                      }
+                  }
+                  $("#productId").val(product.id);
+                  $("#productId").attr('disabled', 'disabled');
+                  $("#productName").val(product.name);
+                  $("#productPicture").val(product.picture);
+                  $("#productPrice").val(product.price);
+                  $("#productInfo").modal('show');
+                  isNew = false;
               })
           })
       </script>
